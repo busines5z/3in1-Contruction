@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Konstruksi 3in1 — PT AI&amp;Nur Group</title>
+<style>
+:root{--navy:#0B1B3D;--blue:#2563EB;--blue2:#1D4ED8;--bg:#EEF3FB;--ink:#0F172A;--mut:#64748B;--line:#E2E8F0;--green:#16A34A;--purple:#7C3AED;--amber:#F59E0B;--red:#DC2626}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0B1224;color:var(--ink);display:flex;justify-content:center;min-height:100vh}
+#app{width:100%;max-width:440px;min-height:100vh;background:var(--bg);padding-bottom:110px;position:relative}
+@media(min-width:600px){#app{margin:24px 0;min-height:calc(100vh - 48px);border-radius:36px;box-shadow:0 30px 80px #0008;overflow:hidden}}
+button{font:inherit}
+header{background:#fff;padding:14px 16px 12px;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:19px;color:var(--navy);letter-spacing:-.3px}
+.logo b{color:var(--blue)}
+.logo small{display:block;font-size:9px;color:var(--blue);letter-spacing:1.4px;font-weight:600}
+.ib{background:none;border:0;cursor:pointer;font-size:20px;position:relative;padding:2px}
+.dot{position:absolute;top:-6px;right:-9px;background:var(--blue);color:#fff;font-size:10px;border-radius:99px;padding:1px 5px;font-weight:700}
+.search{display:flex;gap:8px;align-items:center;margin-top:12px}
+.search input{flex:1;border:0;background:#F1F5F9;border-radius:99px;padding:11px 16px;font-size:14px}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:#fff;width:100%;color:var(--ink)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.seg{display:flex;gap:4px;margin-top:12px;background:#F1F5F9;border-radius:99px;padding:4px}
+.seg button{flex:1;border:0;background:none;padding:8px;border-radius:99px;font-weight:600;font-size:13px;color:var(--mut);cursor:pointer}
+.seg button.on{background:var(--blue);color:#fff}
+main{padding:16px}
+.hero{background:linear-gradient(120deg,#0B1B3D,#14307A 55%,#1E4FD6);color:#fff;border-radius:22px;padding:20px}
+.hero small{font-size:11px;letter-spacing:1px;color:#93C5FD;font-weight:700}
+.hero h2{font-size:21px;margin:6px 0 4px;line-height:1.25}
+.hero p{font-size:13px;opacity:.85;margin-bottom:14px}
+.btn{border:0;background:var(--blue);color:#fff;padding:10px 16px;border-radius:99px;font-weight:700;font-size:13px;cursor:pointer}
+.btn:hover{background:var(--blue2)}
+.btn.ghost{background:#EAF1FF;color:var(--blue)}
+.btn.sm{padding:6px 12px;font-size:12px}
+.btn.danger{background:#FEE2E2;color:var(--red)}
+.btn.ok{background:#DCFCE7;color:var(--green)}
+.btn.w{width:100%}
+.qa{display:flex;justify-content:space-between;margin-top:16px}
+.qbtn{background:none;border:0;font-size:11px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;width:25%;cursor:pointer}
+.qi{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 2px 8px #0f172a14}
+.sh{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px}
+.sh h3{font-size:16px}
+.card{background:#fff;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px #0f172a0d}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stat{background:#fff;border-radius:16px;padding:12px}
+.stat b{font-size:16px;display:block;margin-top:4px}
+.badge{font-size:10px;font-weight:700;color:#fff;padding:3px 8px;border-radius:6px;display:inline-block}
+.b-blue{background:var(--blue)}.b-green{background:var(--green)}.b-purple{background:var(--purple)}.b-amber{background:var(--amber)}.b-red{background:var(--red)}
+.bar{height:8px;background:#E2E8F0;border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#60A5FA)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.muted{color:var(--mut);font-size:12px}
+.warn{color:var(--red);font-size:11px;font-weight:600}
+.task{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
+.task.done span{text-decoration:line-through;color:var(--mut)}
+.chk{width:20px;height:20px;accent-color:var(--blue)}
+.addrow{display:flex;gap:8px;margin-bottom:8px}
+.addrow input{flex:1}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:600}
+.r{text-align:right}
+.inp{width:104px;padding:6px 8px;border-radius:8px;text-align:right}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.fld label{font-size:11px;color:var(--mut);display:block;margin-bottom:4px}
+.form{display:grid;gap:10px;margin:12px 0}
+.total{background:var(--navy);color:#fff;border-radius:16px;padding:14px;margin-top:12px}
+.tr{display:flex;justify-content:space-between;font-size:13px;margin:4px 0}
+.tg{font-size:18px;font-weight:800;border-top:1px solid #ffffff33;margin-top:8px;padding-top:8px}
+details summary{cursor:pointer;color:var(--blue);font-size:12px;font-weight:600;margin-top:6px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:#fff;display:flex;justify-content:space-around;align-items:center;padding:8px 6px 14px;border-radius:26px 26px 0 0;box-shadow:0 -6px 24px #0f172a14;z-index:10}
+.nav button{background:none;border:0;font-size:18px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-width:54px}
+.nav button span{font-size:11px}
+.nav button.on{color:var(--blue)}
+.nav button.on span{font-weight:700}
+.nav .fab{width:58px;height:58px;border-radius:50%;background:var(--blue);color:#fff;margin-top:-30px;box-shadow:0 8px 20px #2563eb66;font-size:22px;min-width:auto}
+.nav .fab span{font-size:10px;color:#fff}
+.modal{position:fixed;inset:0;background:#0F172A88;display:none;align-items:flex-end;justify-content:center;z-index:20}
+.modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:440px;border-radius:24px 24px 0 0;padding:20px;max-height:88vh;overflow:auto}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;z-index:30;display:none;max-width:92%;text-align:center}
+.toast.show{display:block}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(45deg,#2563EB,#7C3AED);color:#fff;display:grid;place-items:center;font-weight:700;flex:0 0 auto}
+.post img,.post video,.card>video,.card>img{width:100%;display:block;border-radius:14px;margin:10px 0;max-height:420px;object-fit:cover;background:#0B1B3D}
+.ph{height:200px;border-radius:14px;background:linear-gradient(135deg,#60A5FA,#1E3A8A);color:#fff;display:grid;place-items:center;text-align:center;font-size:14px;margin:10px 0}
+.reels{height:calc(100vh - 230px);min-height:420px;overflow-y:auto;scroll-snap-type:y mandatory;border-radius:18px}
+.reel{height:100%;min-height:420px;scroll-snap-align:start;position:relative;border-radius:18px;overflow:hidden;background:#0B1B3D;margin-bottom:10px}
+.reel video,.reel img{width:100%;height:100%;object-fit:cover;margin:0;border-radius:0;max-height:none}
+.reel .ph{height:100%;margin:0;border-radius:0}
+.reel .ov{position:absolute;left:14px;right:70px;bottom:14px;color:#fff;font-size:13px;text-shadow:0 1px 4px #000}
+.thread{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.bub{max-width:78%;padding:9px 12px;border-radius:16px;font-size:14px;margin-bottom:8px;background:#F1F5F9;align-self:flex-start}
+.bub.me{align-self:flex-end;background:var(--blue);color:#fff}
+.chatbox{display:flex;flex-direction:column;min-height:340px;max-height:60vh;overflow-y:auto}
+.chatin{display:flex;gap:8px;margin-top:10px}
+.chatin input{flex:1}
+@media print{body{background:#fff}#app{box-shadow:none;margin:0;max-width:none;border-radius:0;padding:0}.noprint,header,.nav{display:none!important}}
+</style></head>
+<body><div id="app">
+<header>
+ <div class="top">
+  <button class="ib" onclick="A.acc()" aria-label="Menu akun">☰</button>
+  <div class="logo"><b>⚡ Konstruksi</b> 3in1<small>PT AI&amp;NUR GROUP · TERHUBUNG</small></div>
+  <div style="display:flex;gap:12px">
+   <button class="ib" onclick="A.go('work')" aria-label="Notifikasi">🔔<span class="dot" id="dot" hidden></span></button>
+   <button class="ib" onclick="A.go('rab')" aria-label="RAB">🛒</button>
+  </div>
+ </div>
+ <div class="search">
+  <input id="q" placeholder="Cari material, proyek, atau tugas..." aria-label="Cari" oninput="UI.q=this.value.toLowerCase();render()">
+  <button class="ib" onclick="toast('Ketik di kolom cari untuk memfilter')" aria-label="Filter">⚙️</button>
+ </div>
+ <div class="seg" id="roles">
+  <button data-r="owner" onclick="A.role('owner')">Owner</button>
+  <button data-r="tukang" onclick="A.role('tukang')">Tukang</button>
+  <button data-r="supplier" onclick="A.role('supplier')">Supplier</button>
+ </div>
+</header>
+<main id="main"></main>
+<nav class="nav" id="nav"></nav>
+<div class="modal" id="modal" onclick="if(event.target.id==='modal')A.close()"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
+const fm=(n,d=2)=>Number(n).toLocaleString('id-ID',{maximumFractionDigits:d});
+const big=n=>n>=1e9?'Rp '+fm(n/1e9)+' M':n>=1e6?'Rp '+fm(n/1e6,0)+' jt':rp(n);
+const num=v=>parseFloat(String(v).replace(',','.'))||0;
+const sum=(a,f)=>a.reduce((s,x)=>s+x[f],0);
+const LS='konstruksi3in1-v1';
+const STAT=['Diterima','Diproses','Dikirim','Selesai'];
+const STOKN={semen:'Semen (sak)',pasir:'Pasir (m³)',hebel:'Hebel (bh)',keramik:'Keramik (m²)'};
+// Koefisien ilustratif per satuan volume; verifikasi dengan AHSP/SNI terbaru sebelum dipakai resmi.
+const JOBS={
+ hebel:{nama:'Pasang Dinding Hebel',mode:'keliling',mat:{hebel:8.5,perekat:1.6},lab:{tb:.15,pk:.15}},
+ plester:{nama:'Plesteran & Acian',mode:'keliling',mat:{semen:.16,pasir:.024},lab:{tb:.3,pk:.3}},
+ keramik:{nama:'Pasang Keramik Lantai',mode:'luas',mat:{keramik:1.05,nat:.3,lem:4},lab:{tk:.25,pk:.25}},
+ cat:{nama:'Pengecatan Dinding',mode:'keliling',mat:{cat:.4},lab:{tc:.1,pk:.05}},
+ cor:{nama:'Cor Beton Lantai',mode:'volume',mat:{semen:7.5,pasir:.5,split:.7},lab:{tb:1.5,pk:2.5}}
+};
+const DEF={role:'owner',tab:'home',absen:null,
+ harga:[
+  {id:'semen',nama:'Semen Portland 50 kg',sat:'sak',h:65000},
+  {id:'pasir',nama:'Pasir pasang',sat:'m³',h:320000},
+  {id:'split',nama:'Batu split 1/2',sat:'m³',h:340000},
+  {id:'hebel',nama:'Bata hebel 60×20×10',sat:'bh',h:11000},
+  {id:'perekat',nama:'Perekat hebel',sat:'kg',h:2400},
+  {id:'keramik',nama:'Keramik lantai 40×40',sat:'m²',h:95000},
+  {id:'nat',nama:'Nat keramik',sat:'kg',h:12000},
+  {id:'lem',nama:'Lem keramik',sat:'kg',h:3600},
+  {id:'cat',nama:'Cat tembok',sat:'kg',h:55000},
+  {id:'besi',nama:'Besi ulir 10 mm',sat:'batang',h:85000},
+  {id:'tb',nama:'Upah tukang batu',sat:'HOK',h:150000},
+  {id:'pk',nama:'Upah pekerja',sat:'HOK',h:110000},
+  {id:'tc',nama:'Upah tukang cat',sat:'HOK',h:130000},
+  {id:'tk',nama:'Upah tukang keramik',sat:'HOK',h:150000}],
+ projects:[
+  {id:1,nama:'Rumah Tinggal Bp. Andi',lokasi:'Bekasi',progress:62,anggaran:850000000,terpakai:510000000,status:'Berjalan',warna:'b-blue'},
+  {id:2,nama:'Renovasi Ruko Sudirman',lokasi:'Tangerang',progress:35,anggaran:420000000,terpakai:150000000,status:'Berjalan',warna:'b-green'},
+  {id:3,nama:'Gudang Logistik Cikarang',lokasi:'Cikarang',progress:88,anggaran:1350000000,terpakai:1190000000,status:'Finishing',warna:'b-purple'}],
+ approvals:[
+  {id:1,judul:'Pencairan termin 3: Rumah Bp. Andi',nilai:120000000,ok:null},
+  {id:2,judul:'Pencairan material besi: Gudang Cikarang',nilai:38500000,ok:null}],
+ tasks:[{id:1,t:'Pasang hebel dinding dapur sisi barat',done:false},{id:2,t:'Plester dinding kamar utama',done:true},{id:3,t:'Cek kebutuhan semen minggu ini',done:false}],
+ reports:[{id:1,t:'Pemasangan hebel 40% selesai, cuaca cerah.',ph:'hebel_barat.jpg',tgl:'22 Des'}],
+ orders:[
+  {id:1,proyek:'Rumah Bp. Andi',item:'Semen 50 kg × 120 sak',st:0},
+  {id:2,proyek:'Gudang Cikarang',item:'Besi ulir 10 mm × 80 batang',st:1},
+  {id:3,proyek:'Ruko Sudirman',item:'Keramik 40×40 × 65 m²',st:2}],
+ stok:{semen:240,pasir:12,hebel:3200,keramik:150},
+ rab:[],
+ posts:[
+  {id:101,by:'Owner · Bp. Andi',role:'owner',text:'Progres rumah Bekasi minggu ini: atap sudah terpasang 🏠',type:'photo',name:'',likes:12,liked:false,cm:[{by:'Mandor Joko',t:'Mantap, besok lanjut plester.'}]},
+  {id:102,by:'Mandor Joko',role:'tukang',text:'Pemasangan hebel dinding barat selesai 60%. Cuaca cerah.',type:'photo',name:'hebel_barat.jpg',likes:8,liked:false,cm:[]},
+  {id:103,by:'Toko Sumber Bangunan',role:'supplier',text:'Promo keramik 40×40 minggu ini, stok siap kirim! 🧱',type:'video',name:'',likes:21,liked:false,cm:[]}],
+ chats:[
+  {id:'c1',nama:'Mandor Joko',role:'tukang',msg:[{me:0,t:'Hebel barat sudah 60%, Pak.'},{me:1,t:'Bagus, tolong cek kebutuhan semen besok.'}]},
+  {id:'c2',nama:'Toko Sumber Bangunan',role:'supplier',msg:[{me:1,t:'Pesanan besi sudah dikirim?'},{me:0,t:'Sedang diproses, estimasi sore ini.'}]},
+  {id:'c3',nama:'Owner · Bp. Andi',role:'owner',msg:[{me:0,t:'Pencairan termin 3 sudah diajukan.'}]}]};
+const MEDIA={};
+function load(){let d=JSON.parse(JSON.stringify(DEF));try{Object.assign(d,JSON.parse(localStorage.getItem(LS))||{})}catch(e){}return d}
+let S=load();
+const UI={q:'',mode:'hitung',draft:'',fs:'feed',chat:null};
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('show'),2300)}
+function openM(h){$('#sheet').innerHTML=h;$('#modal').classList.add('open')}
+
+function calc(it){
+ const J=JOBS[it.jenis];
+ const base=J.mode==='keliling'?2*(it.p+it.l)*it.t:J.mode==='luas'?it.p*it.l:it.p*it.l*it.t;
+ const L=o=>Object.entries(o).map(([k,c])=>{const h=S.harga.find(x=>x.id===k),q=base*c;return{k,nama:h.nama,sat:h.sat,qty:q,cost:q*h.h}});
+ const mats=L(J.mat),labs=L(J.lab);
+ return{J,base,mats,labs,mt:sum(mats,'cost'),lt:sum(labs,'cost')};
+}
+function aggMat(){const m={};S.rab.forEach(it=>calc(it).mats.forEach(x=>{const o=m[x.k]||(m[x.k]={nama:x.nama,sat:x.sat,qty:0,cost:0});o.qty+=x.qty;o.cost+=x.cost}));return Object.values(m)}
+function parseDraft(t){
+ t=t.toLowerCase().replace(/,/g,'.');
+ const d=t.match(/(\d+(?:\.\d+)?)\s*m?\s*[x×*]\s*(\d+(?:\.\d+)?)/);
+ const p=d?+d[1]:3,l=d?+d[2]:3;
+ const tg=t.match(/tinggi\s*(\d+(?:\.\d+)?)/),tb=t.match(/tebal\s*(\d+(?:\.\d+)?)/);
+ const h=tg?+tg[1]:2.8,th=tb?+tb[1]:.15;
+ const out=[];const add=(j,tt)=>out.push({id:Date.now()+out.length,jenis:j,p,l,t:tt});
+ if(/hebel|dinding|bata/.test(t)){add('hebel',h);add('plester',h);add('cat',h)}
+ if(/keramik|lantai/.test(t))add('keramik',h);
+ if(/\bcor\b|beton|pondasi/.test(t))add('cor',th);
+ if(!out.some(o=>o.jenis==='cat')&&/\bcat\b|pengecatan/.test(t))add('cat',h);
+ return out;
+}
+
+const A={
+ role(r){S.role=r;S.tab='home';render();scrollTo(0,0)},
+ go(k){S.tab=k;render();scrollTo(0,0)},
+ close(){$('#modal').classList.remove('open')},
+ acc(){openM(`<h3>Akun</h3><div class="muted">PT AI&amp;Nur Group · Konstruksi 3in1 v1.0</div><div class="form"><div class="card"><b>Peran aktif</b><div class="muted">${{owner:'Owner / Pemilik Proyek',tukang:'Tukang / Mandor',supplier:'Toko Bangunan / Supplier'}[S.role]}</div></div><button class="btn ghost w" onclick="A.close()">Tutup</button><button class="btn danger w" onclick="A.reset()">Reset data demo</button></div>`)},
+ reset(){localStorage.removeItem(LS);S=load();A.close();render();toast('Data demo dikembalikan')},
+ newProj(){openM(`<h3>Proyek baru</h3><div class="form"><div class="fld"><label for="np">Nama proyek</label><input id="np" placeholder="Contoh: Rumah Ibu Sari"></div><div class="fld"><label for="nl">Lokasi</label><input id="nl" placeholder="Contoh: Depok"></div><div class="fld"><label for="na">Anggaran (Rp)</label><input id="na" inputmode="numeric" placeholder="500000000"></div><button class="btn w" onclick="A.saveProj()">Simpan proyek</button></div>`)},
+ saveProj(){const n=$('#np').value.trim();if(!n)return toast('Nama proyek wajib diisi.');S.projects.unshift({id:Date.now(),nama:n,lokasi:$('#nl').value.trim()||'-',progress:0,anggaran:num($('#na').value),terpakai:0,status:'Perencanaan',warna:'b-amber'});A.close();toast('Proyek "'+n+'" dibuat');render()},
+ toggleTask(id){const t=S.tasks.find(x=>x.id==id);t.done=!t.done;render()},
+ addTask(){const v=$('#nt').value.trim();if(!v)return toast('Tulis nama tugasnya dulu.');S.tasks.push({id:Date.now(),t:v,done:false});toast('Tugas ditambahkan');render()},
+ absen(){if(S.absen){S.absen=null;toast('Absen pulang tercatat')}else{S.absen=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});toast('Absen masuk pukul '+S.absen)}render()},
+ report(){const t=$('#rpt').value.trim(),f=$('#ph').files[0];if(!t)return toast('Isi catatan laporan dulu.');const tgl=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'short'});S.reports.unshift({id:Date.now(),t,ph:f?f.name:'foto dummy',tgl});S.approvals.unshift({id:Date.now()+1,judul:'Laporan harian: '+t.slice(0,40),nilai:0,ok:null});toast('Laporan terkirim ke Owner');render()},
+ approve(id,ok){S.approvals.find(x=>x.id==id).ok=ok;toast(ok?'Disetujui. Dana akan dicairkan.':'Ditolak. Owner akan menerima catatan.');render()},
+ ajukan(){if(!S.rab.length)return toast('RAB masih kosong.');const m=aggMat();S.approvals.unshift({id:Date.now(),judul:'Permintaan material dari tukang ('+m.length+' jenis)',nilai:sum(m,'cost'),ok:null});toast('Kebutuhan material diajukan ke Owner');render()},
+ nextOrder(id){const o=S.orders.find(x=>x.id==id);if(o.st<3)o.st++;toast('Status: '+STAT[o.st]);render()},
+ stok(k,d){S.stok[k]=Math.max(0,S.stok[k]+d);render()},
+ price(id,v){S.harga.find(h=>h.id===id).h=Math.max(0,num(v));toast('Harga diperbarui. RAB ikut tersinkron');render()},
+ mode(m){UI.mode=m;render()},
+ draftIn(v){UI.draft=v},
+ draftGen(){const r=parseDraft(UI.draft);if(!r.length)return toast('Belum ada pekerjaan yang dikenali. Sebut "hebel", "keramik", "cat", atau "cor".');S.rab.push(...r);UI.mode='hitung';toast(r.length+' item ditambahkan. Silakan edit angkanya.');render()},
+ addRab(){const j=$('#js').value,p=num($('#pI').value),l=num($('#lI').value),t=num($('#tI').value);if(!(p>0&&l>0)||(JOBS[j].mode!=='luas'&&!(t>0)))return toast('Isi dimensi dengan angka lebih dari 0.');S.rab.push({id:Date.now(),jenis:j,p,l,t:t||0});toast('Pekerjaan ditambahkan ke RAB');render()},
+ editRab(id,f,v){S.rab.find(x=>x.id==id)[f]=Math.max(0,num(v));render()},
+ delRab(id){S.rab=S.rab.filter(x=>x.id!=id);render()},
+ clearRab(){if(confirm('Hapus semua item RAB?')){S.rab=[];render()}},
+ compose(){openM(`<h3>Bagikan</h3><div class="form"><div class="fld"><label for="pt">Caption</label><textarea id="pt" placeholder="Tulis progres atau promo..."></textarea></div><div class="fld"><label for="pf">Foto atau video</label><input id="pf" type="file" accept="image/*,video/*"></div><button class="btn w" onclick="A.postIt()">Bagikan</button></div>`)},
+ postIt(){const t=$('#pt').value.trim(),f=$('#pf').files[0];if(!t&&!f)return toast('Isi caption atau pilih foto/video.');const id=Date.now();if(f)MEDIA[id]=URL.createObjectURL(f);S.posts.unshift({id,by:roleName(),role:S.role,text:t||'(tanpa caption)',type:f&&f.type.startsWith('video')?'video':'photo',name:f?f.name:'',likes:0,liked:false,cm:[]});A.close();toast('Postingan terbagikan');S.tab='feed';UI.fs='feed';render()},
+ like(id){const p=S.posts.find(x=>x.id==id);p.liked=!p.liked;p.likes+=p.liked?1:-1;render()},
+ comment(id){const v=$('#c'+id).value.trim();if(!v)return;S.posts.find(x=>x.id==id).cm.push({by:roleName(),t:v});render()},
+ openChat(id){UI.chat=id;render()},
+ closeChat(){UI.chat=null;render()},
+ send(){const v=$('#cin').value.trim();if(!v)return;const c=S.chats.find(x=>x.id===UI.chat);c.msg.push({me:1,t:v});render();$('#cin')?.focus();const R={tukang:['Siap, saya cek dulu.','Oke, nanti saya kabari lagi.'],supplier:['Baik, akan kami proses.'],owner:['Noted, terima kasih.']};setTimeout(()=>{c.msg.push({me:0,t:R[c.role][Math.floor(Math.random()*R[c.role].length)]});if(S.tab==='chat'&&UI.chat===c.id)render();else save()},1200)}
+};
+const roleName=()=>({owner:'Owner · Bp. Andi',tukang:'Mandor Joko',supplier:'Toko Sumber Bangunan'})[S.role];
+const initial=s=>esc(String(s).trim()[0]||'?').toUpperCase();
+const roleTag=r=>({owner:'Owner',tukang:'Tukang / Mandor',supplier:'Supplier'})[r]||'';
+function mediaHtml(p,cls=''){
+ const src=MEDIA[p.id];
+ if(src)return p.type==='video'?`<video class="${cls}" src="${src}" controls playsinline></video>`:`<img class="${cls}" src="${src}" alt="${esc(p.text)}">`;
+ return `<div class="ph ${cls}">${p.type==='video'?'▶ Video':'🖼️ Foto'}${p.name?'<br><small>'+esc(p.name)+'</small>':''}</div>`;
+}
+function postHtml(p){return `<div class="card post"><div class="row" style="justify-content:flex-start"><span class="av" style="width:36px;height:36px;font-size:13px">${initial(p.by)}</span><div><b style="font-size:14px">${esc(p.by)}</b><div class="muted">${roleTag(p.role)}</div></div></div>${mediaHtml(p)}<div class="row" style="justify-content:flex-start;gap:12px"><button class="ib" onclick="A.like(${p.id})" aria-label="Suka">${p.liked?'❤️':'🤍'}</button><span class="muted">${p.likes} suka · ${p.cm.length} komentar</span></div><div style="font-size:14px;margin-top:6px"><b>${esc(p.by)}</b> ${esc(p.text)}</div>${p.cm.map(c=>`<div class="muted" style="margin-top:4px"><b>${esc(c.by)}</b> ${esc(c.t)}</div>`).join('')}<div class="addrow" style="margin:10px 0 0"><input id="c${p.id}" placeholder="Tulis komentar..." aria-label="Komentar"><button class="btn sm" onclick="A.comment(${p.id})">Kirim</button></div></div>`}
+function reelHtml(p){return `<div class="reel">${mediaHtml(p)}<div class="ov"><b>${esc(p.by)}</b><div>${esc(p.text)}</div></div><div style="position:absolute;right:12px;bottom:90px;display:flex;flex-direction:column;gap:14px;color:#fff;text-align:center;font-size:12px"><button class="ib" style="color:#fff" onclick="A.like(${p.id})" aria-label="Suka">${p.liked?'❤️':'🤍'}</button><span>${p.likes}</span></div></div>`}
+function vFeed(){
+ const seg=`<div class="seg"><button class="${UI.fs==='feed'?'on':''}" onclick="UI.fs='feed';render()">Feed</button><button class="${UI.fs==='reels'?'on':''}" onclick="UI.fs='reels';render()">Reels</button></div>`;
+ if(UI.fs==='reels'){const v=S.posts.filter(p=>p.type==='video');return seg+`<div class="sh"><h3>Reels</h3><span class="muted">${v.length} video</span></div><div class="reels">${v.map(reelHtml).join('')||empty('Belum ada video. Unggah video lewat Bagikan.')}</div>`}
+ const compose=`<div class="card row" style="margin-top:12px"><span class="av" style="width:36px;height:36px;font-size:13px">${initial(roleName())}</span><button class="btn ghost" style="flex:1" onclick="A.compose()">Bagikan foto atau video...</button></div>`;
+ return seg+compose+(S.posts.map(postHtml).join('')||empty('Belum ada postingan.'));
+}
+function vChat(){
+ if(UI.chat){const c=S.chats.find(x=>x.id===UI.chat);return `<div class="row" style="margin-bottom:8px"><button class="btn ghost sm" onclick="A.closeChat()">← Kembali</button><b>${esc(c.nama)}</b><span></span></div><div class="card chatbox" id="thr">${c.msg.map(m=>`<div class="bub ${m.me?'me':''}">${esc(m.t)}</div>`).join('')}</div><div class="chatin"><input id="cin" placeholder="Tulis pesan..." aria-label="Pesan" onkeydown="if(event.key==='Enter')A.send()"><button class="btn" onclick="A.send()">Kirim</button></div>`}
+ return `<div class="sh"><h3>Chat</h3><span class="muted">${S.chats.length} percakapan</span></div><div class="card">${S.chats.map(c=>`<div class="thread" onclick="A.openChat('${c.id}')"><div class="av">${initial(c.nama)}</div><div style="flex:1"><b>${esc(c.nama)}</b><div class="muted">${esc(c.msg[c.msg.length-1]?.t||'')}</div></div></div>`).join('')}</div>`;
+}
+function render(){
+ document.querySelectorAll('#roles button').forEach(b=>b.classList.toggle('on',b.dataset.r===S.role));
+ const pend=S.role==='owner'?S.approvals.filter(a=>a.ok===null).length:S.role==='tukang'?S.tasks.filter(t=>!t.done).length:S.orders.filter(o=>o.st<3).length;
+ const dot=$('#dot');dot.hidden=!pend;dot.textContent=pend;
+ const wl={owner:'Persetujuan',tukang:'Tugas',supplier:'Pesanan'}[S.role];
+ const items=[['home','🏠','Beranda'],['work','✅',wl],['rab','🧮','RAB'],['feed','🎬','Sosial'],['chat','💬','Chat']];
+ $('#nav').innerHTML=items.map(([k,i,l])=>k==='rab'
+  ?`<button class="fab ${S.tab==='rab'?'on':''}" onclick="A.go('rab')" aria-label="RAB">🧮<span>RAB</span></button>`
+  :`<button class="${S.tab===k?'on':''}" onclick="${k==='acc'?'A.acc()':`A.go('${k}')`}" aria-label="${l}">${i}<span>${l}</span></button>`).join('');
+ $('#main').innerHTML={home:vHome,work:vWork,rab:vRab,price:vPrice,feed:vFeed,chat:vChat}[S.tab]();
+ const thr=$('#thr');if(thr)thr.scrollTop=thr.scrollHeight;
+ save();
+}
+const empty=m=>`<div class="card muted" style="text-align:center">${m}</div>`;
+const qa=a=>`<div class="qa">${a.map(([i,l,f])=>`<button class="qbtn" onclick="${f}"><span class="qi">${i}</span>${l}</button>`).join('')}</div>`;
+const taskRow=t=>`<label class="task ${t.done?'done':''}"><input type="checkbox" class="chk" ${t.done?'checked':''} onchange="A.toggleTask(${t.id})"><span>${esc(t.t)}</span></label>`;
+const repCard=r=>`<div class="card"><div class="muted">${r.tgl} · 📷 ${esc(r.ph)}</div><div style="margin-top:4px">${esc(r.t)}</div></div>`;
+const matTable=m=>`<table><tr><th>Material</th><th class="r">Volume</th><th class="r">Biaya</th></tr>${m.map(x=>`<tr><td>${x.nama}</td><td class="r">${fm(x.qty)} ${x.sat}</td><td class="r">${rp(x.cost)}</td></tr>`).join('')}</table>`;
+function projCard(p){const over=p.terpakai/(p.anggaran||1)*100>p.progress+10;return `<div class="card"><div class="row"><div><span class="badge ${p.warna}">${esc(p.status)}</span><div style="font-weight:700;margin-top:6px">${esc(p.nama)}</div><div class="muted">📍 ${esc(p.lokasi)}</div></div><b style="font-size:15px">${p.progress}%</b></div><div class="bar"><i style="width:${p.progress}%"></i></div><div class="row muted"><span>Terpakai ${big(p.terpakai)}</span><span>dari ${big(p.anggaran)}</span></div>${over?'<div class="warn" style="margin-top:6px">⚠ Dana terpakai lebih cepat dari progres. Cek anggaran.</div>':''}</div>`}
+
+function vHome(){
+ const match=t=>!UI.q||t.toLowerCase().includes(UI.q);
+ if(S.role==='owner'){
+  const pend=S.approvals.filter(a=>a.ok===null).length;
+  return `<div class="hero"><small>PROYEK AKTIF</small><h2>Pantau semua proyek<br>dalam satu layar</h2><p>${S.projects.length} proyek berjalan · ${pend} persetujuan menunggu</p><button class="btn" onclick="A.newProj()">＋ Proyek baru</button></div>
+  ${qa([['🧮','Buat RAB',"A.go('rab')"],['✅','Persetujuan',"A.go('work')"],['📦','Harga',"A.go('price')"],['📊','Laporan',"A.go('work')"]])}
+  <div class="stats"><div class="stat"><span class="muted">Total anggaran</span><b>${big(sum(S.projects,'anggaran'))}</b></div><div class="stat"><span class="muted">Dana terpakai</span><b>${big(sum(S.projects,'terpakai'))}</b></div></div>
+  <div class="sh"><h3>Proyek Berjalan</h3><span class="muted">${S.projects.length} proyek</span></div>
+  ${S.projects.filter(p=>match(p.nama+' '+p.lokasi)).map(projCard).join('')||empty('Tidak ada proyek yang cocok.')}`;
+ }
+ if(S.role==='tukang'){
+  const pend=S.tasks.filter(t=>!t.done).length;
+  return `<div class="hero"><small>HARI INI</small><h2>Halo, Tukang!</h2><p>${pend} tugas belum selesai${S.absen?' · Masuk pukul '+S.absen:''}</p><button class="btn" onclick="A.absen()">${S.absen?'Absen pulang':'Absen masuk'}</button></div>
+  ${qa([['🗓️','Tugas',"A.go('work')"],['📷','Lapor',"A.go('work')"],['🧱','Material',"A.go('work')"],['📦','Harga',"A.go('price')"]])}
+  <div class="sh"><h3>Tugas hari ini</h3><span class="muted">${S.tasks.length} total</span></div>
+  <div class="card">${S.tasks.filter(t=>match(t.t)).map(taskRow).join('')||'<div class="muted">Belum ada tugas.</div>'}</div>`;
+ }
+ return `<div class="hero"><small>TOKO BANGUNAN</small><h2>Pesanan & stok<br>material proyek</h2><p>${S.orders.filter(o=>o.st<3).length} pesanan aktif dari proyek berjalan</p><button class="btn" onclick="A.go('work')">Lihat pesanan</button></div>
+ ${qa([['📦','Harga',"A.go('price')"],['🧱','Stok',"A.go('work')"],['🚚','Kirim',"A.go('work')"],['🧮','RAB',"A.go('rab')"]])}
+ <div class="sh"><h3>Stok cepat</h3><span class="muted">Perbarui stok</span></div>
+ ${Object.keys(STOKN).filter(k=>match(STOKN[k])).map(k=>`<div class="card row"><div><b>${STOKN[k]}</b><div class="muted">Stok: ${fm(S.stok[k],0)}</div></div><div class="row"><button class="btn ghost sm" onclick="A.stok('${k}',-10)">−10</button><button class="btn sm" onclick="A.stok('${k}',10)">+10</button></div></div>`).join('')}`;
+}
+
+function vWork(){
+ if(S.role==='owner'){
+  return `<div class="sh"><h3>Persetujuan</h3><span class="muted">${S.approvals.filter(a=>a.ok===null).length} menunggu</span></div>
+  ${S.approvals.map(a=>`<div class="card"><div style="font-weight:700;font-size:14px">${esc(a.judul)}</div>${a.nilai?`<div class="muted">Nilai ${rp(a.nilai)}</div>`:''}<div class="row" style="margin-top:10px">${a.ok===null?`<button class="btn danger sm" onclick="A.approve(${a.id},false)">Tolak</button><button class="btn ok sm" onclick="A.approve(${a.id},true)">Setujui</button>`:`<span class="badge ${a.ok?'b-green':'b-red'}">${a.ok?'Disetujui':'Ditolak'}</span>`}</div></div>`).join('')||empty('Tidak ada persetujuan.')}
+  <div class="sh"><h3>Laporan harian</h3></div>
+  ${S.reports.map(repCard).join('')||empty('Belum ada laporan.')}`;
+ }
+ if(S.role==='tukang'){
+  const m=aggMat();
+  return `<div class="sh"><h3>Daftar tugas</h3></div>
+  <div class="card"><div class="addrow"><input id="nt" placeholder="Tugas baru, misal: plester dinding R. tamu" aria-label="Tugas baru"><button class="btn sm" onclick="A.addTask()">Tambah</button></div>${S.tasks.map(taskRow).join('')}</div>
+  <div class="sh"><h3>Laporan lapangan</h3></div>
+  <div class="card"><div class="fld"><label for="rpt">Catatan progres</label><textarea id="rpt" placeholder="Contoh: Hebel dinding barat selesai 60%"></textarea></div><div class="fld" style="margin-top:10px"><label for="ph">Foto progres (dummy)</label><input id="ph" type="file" accept="image/*"></div><button class="btn w" style="margin-top:12px" onclick="A.report()">Kirim laporan</button></div>
+  ${S.reports.slice(0,4).map(repCard).join('')}
+  <div class="sh"><h3>Kebutuhan material (dari RAB)</h3></div>
+  <div class="card">${m.length?matTable(m)+`<button class="btn w" style="margin-top:12px" onclick="A.ajukan()">Ajukan ke Owner</button>`:'<div class="muted">RAB masih kosong. Buat di menu RAB.</div>'}</div>`;
+ }
+ return `<div class="sh"><h3>Pesanan masuk</h3><span class="muted">${S.orders.length} pesanan</span></div>
+ ${S.orders.map(o=>`<div class="card"><div class="row"><div><div style="font-weight:700">${esc(o.item)}</div><div class="muted">Proyek: ${esc(o.proyek)}</div></div><span class="badge ${o.st===3?'b-green':'b-blue'}">${STAT[o.st]}</span></div>${o.st<3?`<button class="btn sm w" style="margin-top:10px" onclick="A.nextOrder(${o.id})">Lanjut: ${STAT[o.st+1]}</button>`:''}</div>`).join('')}`;
+}
+
+function vRab(){
+ const seg=`<div class="seg"><button class="${UI.mode==='hitung'?'on':''}" onclick="A.mode('hitung')">Hitung Pasti</button><button class="${UI.mode==='draft'?'on':''}" onclick="A.mode('draft')">Asisten Draft</button></div>`;
+ if(UI.mode==='draft') return seg+`<div class="sh"><h3>Asisten Draft RAB</h3></div><div class="card"><div class="fld"><label for="dt">Jelaskan kebutuhan Anda dengan bahasa biasa</label><textarea id="dt" oninput="A.draftIn(this.value)" placeholder="Mau bangun dapur ukuran 3x4 meter, dinding hebel, lantai keramik">${esc(UI.draft)}</textarea></div><button class="btn w" style="margin-top:12px" onclick="A.draftGen()">Generate Draft RAB</button><div class="muted" style="margin-top:10px">Simulasi parser sederhana: mengenali kata kunci hebel, keramik, cat, dan cor, serta ukuran "P x L". Hasilnya bisa diedit di mode Hitung Pasti.</div></div>`;
+ const opts=Object.entries(JOBS).map(([k,j])=>`<option value="${k}">${j.nama}</option>`).join('');
+ const form=`<div class="sh"><h3>Tambah pekerjaan</h3></div><div class="card"><div class="fld"><label for="js">Jenis pekerjaan</label><select id="js">${opts}</select></div><div class="g3"><div class="fld"><label for="pI">Panjang (m)</label><input id="pI" inputmode="decimal" value="3"></div><div class="fld"><label for="lI">Lebar (m)</label><input id="lI" inputmode="decimal" value="4"></div><div class="fld"><label for="tI">Tinggi / tebal (m)</label><input id="tI" inputmode="decimal" value="2.8"></div></div><div class="muted">Dinding & plester: keliling × tinggi · Keramik: P × L · Cor: P × L × tebal</div><button class="btn w" style="margin-top:10px" onclick="A.addRab()">＋ Tambah ke RAB</button></div>`;
+ const calcs=S.rab.map(it=>({it,c:calc(it)}));
+ const cards=calcs.map(({it,c})=>{const J=c.J;return `<div class="card"><div class="row"><div><b>${J.nama}</b><div class="muted">Volume: ${fm(c.base)} ${J.mode==='volume'?'m³':'m²'}</div></div><button class="btn danger sm" onclick="A.delRab(${it.id})">Hapus</button></div>
+  <div class="g3"><div class="fld"><label>Panjang (m)</label><input inputmode="decimal" value="${it.p}" onchange="A.editRab(${it.id},'p',this.value)"></div><div class="fld"><label>Lebar (m)</label><input inputmode="decimal" value="${it.l}" onchange="A.editRab(${it.id},'l',this.value)"></div>${J.mode==='luas'?'<div></div>':`<div class="fld"><label>${J.mode==='volume'?'Tebal (m)':'Tinggi (m)'}</label><input inputmode="decimal" value="${it.t}" onchange="A.editRab(${it.id},'t',this.value)"></div>`}</div>
+  <div class="tr"><span>Material</span><span>${rp(c.mt)}</span></div><div class="tr"><span>Upah tukang</span><span>${rp(c.lt)}</span></div><div class="tr" style="font-weight:700"><span>Total</span><span>${rp(c.mt+c.lt)}</span></div>
+  <details><summary>Lihat rincian volume & koefisien</summary><table><tr><th>Item</th><th class="r">Volume</th><th class="r">Biaya</th></tr>${[...c.mats,...c.labs].map(x=>`<tr><td>${x.nama}</td><td class="r">${fm(x.qty)} ${x.sat}</td><td class="r">${rp(x.cost)}</td></tr>`).join('')}</table></details></div>`}).join('');
+ const MT=sum(calcs.map(x=>x.c),'mt'),LT=sum(calcs.map(x=>x.c),'lt');
+ return seg+form+`<div class="sh"><h3>Item RAB</h3><span class="muted">${S.rab.length} pekerjaan</span></div>${cards||empty('Belum ada item. Tambah pekerjaan atau pakai Asisten Draft.')}`+
+ (S.rab.length?`<div class="sh"><h3>Rincian kebutuhan material</h3></div><div class="card">${matTable(aggMat())}</div>
+ <div class="total"><div class="tr"><span>Subtotal material</span><span>${rp(MT)}</span></div><div class="tr"><span>Subtotal upah tukang</span><span>${rp(LT)}</span></div><div class="tr tg"><span>Grand Total</span><span>${rp(MT+LT)}</span></div></div>
+ <div class="row noprint" style="margin-top:12px"><button class="btn ghost" onclick="window.print()">🖨️ Cetak / Simpan PDF</button><button class="btn danger" onclick="A.clearRab()">Kosongkan RAB</button></div>`:'');
+}
+
+function vPrice(){
+ const sup=S.role==='supplier';
+ const rows=S.harga.filter(h=>h.nama.toLowerCase().includes(UI.q)).map(h=>`<tr><td>${h.nama}</td><td>${h.sat}</td><td class="r">${sup?`<input type="number" min="0" class="inp" value="${h.h}" aria-label="Harga ${esc(h.nama)}" onchange="A.price('${h.id}',this.value)">`:rp(h.h)}</td></tr>`).join('');
+ return `<div class="sh"><h3>Database Harga Satuan Lokal</h3></div><div class="card"><div class="muted" style="margin-bottom:10px">${sup?'Ubah harga di kolom kanan. Kalkulator RAB otomatis ikut berubah.':'Harga dikelola oleh supplier dan langsung dipakai kalkulator RAB.'}</div><table><tr><th>Item</th><th>Satuan</th><th class="r">Harga</th></tr>${rows||'<tr><td colspan="3" class="muted">Tidak ada item yang cocok.</td></tr>'}</table></div>`;
+}
+
+render();
+</script></body></html>
